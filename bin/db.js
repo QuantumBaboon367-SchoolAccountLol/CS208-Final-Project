@@ -1,49 +1,44 @@
-// db.js
-const mysql = require('mysql2'); // Or your chosen database driver
+// add to README.md : "npm install dotenv" command
 
-let connection = null; // This variable is 'closed over'
+require('dotenv').config();
 
-function createDbConnection() {
-    if (!connection) {
-        connection = mysql.createConnection({
-            host: 'localhost',
-            user: 'root',
-            password: '12345',
-            database: 'cs208demo'
-        });
+const mysql = require('mysql2');
 
-        connection.connect(err => {
-            if (err) {
-                console.error('Error connecting to database:', err);
-                // Handle error appropriately, e.g., exit process
-            } else {
-                console.log('Database connected!');
-            }
-        });
-    }
-    console.log('Using existing database connection');
-    return connection;
-}
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'cs208demo',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+});
 
-// Middleware to attach the connection to the request object
+// Attach the database pool to each request
 function dbMiddleware(req, res, next) {
-    req.db = createDbConnection();
-    console.log(`DB middleware id: ${req.db.threadId}, called at: ${Date.now()}`);
-    next();
+  req.db = pool;
+  next();
 }
 
-// Function to close the connection (for graceful shutdown)
+// Return the database pool
+function createDbConnection() {
+  return pool;
+}
+
+// Close database connections gracefully
 function closeDbConnection() {
-    if (connection) {
-        connection.end(err => {
-            if (err) {
-                console.error('Error closing database connection:', err);
-            } else {
-                console.log('Database connection closed.');
-                connection = null; // Reset connection
-            }
-        });
+  pool.end((err) => {
+    if (err) {
+      console.error('Error closing database pool:', err);
+    } else {
+      console.log('Database pool closed.');
     }
+  });
 }
 
-module.exports = { dbMiddleware, createDbConnection, closeDbConnection };
+// Export database functions
+module.exports = {
+  dbMiddleware,
+  createDbConnection,
+  closeDbConnection
+};
