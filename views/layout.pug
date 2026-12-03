@@ -1,7 +1,58 @@
+
 doctype html
-html
+html(lang="en")
   head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(name="description", content="Downtown Donuts — family-owned donuts and coffee, serving our community since 1992.")
+    title= title ? title + ' | Downtown Donuts' : 'Downtown Donuts'
+    link(rel="preconnect", href="https://fonts.googleapis.com")
+    link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap", rel="stylesheet")
+    link(rel="stylesheet", href="/stylesheets/style.css")
+
   body
-    block content
+    header.site-header
+      a.brand(href="/", aria-label="Downtown Donuts home")
+        span.brand-icon D
+        span.brand-name Downtown
+          br
+          strong DONUTS
+
+      button.nav-toggle(
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      )
+        span
+        span
+        span
+
+      nav#main-navigation.main-nav(aria-label="Main navigation")
+        a(href="/") Home
+        a(href="/menu") Our Menu
+        a(href="/about") Our Story
+        a(href="/comments") Community
+
+      a.order-button(href="/menu#order") Order Now
+
+    main
+      block content
+
+    footer.site-footer
+      .footer-content
+        .footer-brand
+          h2 Downtown Donuts
+          p Made fresh. Shared with love. Since 1992.
+        .footer-links
+          a(href="/menu") Menu
+          a(href="/about") About Us
+          a(href="/comments") Community
+        .footer-contact
+          p Family owned since 1992
+          p Made with love, one donut at a time.
+      .footer-bottom
+        p © #{new Date().getFullYear()} Downtown Donuts. All rights reserved.
+
+    script(src="/javascripts/main.js" defer)

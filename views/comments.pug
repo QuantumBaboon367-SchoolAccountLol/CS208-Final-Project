@@ -1,0 +1,79 @@
+
+extends layout
+
+block content
+  section.page-hero
+    span.eyebrow OUR COMMUNITY
+    h1 Sweet words
+      br
+      em from sweet people.
+    p Share your Downtown Donuts experience with us.
+
+  section.comments-section
+    .comments-layout
+      .comment-form-container
+        span.eyebrow LEAVE A LITTLE LOVE
+        h2 We'd love to hear from you.
+        p Tell us about your favorite donut, coffee, or visit.
+
+        if error
+          .form-error(role="alert" aria-live="polite")= error
+
+        form.comment-form(method="POST" action="/comments/create")
+          input(
+            type="hidden"
+            name="submissionToken"
+            value=submissionToken
+          )
+
+          .form-group
+            label(for="name") Your name
+            input#name(
+              type="text"
+              name="name"
+              maxlength="80"
+              required
+              placeholder="What should we call you?"
+            )
+
+          .form-group
+            label(for="comment") Your comment
+            textarea#comment(
+              name="comment"
+              maxlength="500"
+              rows="5"
+              required
+              placeholder="Tell us something sweet..."
+            )
+
+          p.character-hint Maximum 500 characters.
+
+          button.button.button-primary(type="submit") Share Your Comment
+
+      .comments-feed
+        span.eyebrow THE COMMUNITY BOARD
+        h2 Kind words from our customers
+
+        if comments.length
+          each comment in comments
+            article.comment-card
+              .comment-avatar(aria-hidden="true")
+                | #{comment.name.charAt(0).toUpperCase()}
+              .comment-content
+                h3= comment.name
+                p.comment-date
+                  time(datetime=comment.created_at.toISOString ? comment.created_at.toISOString() : comment.created_at)
+                    = new Date(comment.created_at).toLocaleString()
+                p.comment-text= comment.comment
+        else
+          .empty-comments
+            h3 Be the first!
+            p No comments yet. Leave the first little note for our community.
+
+        if totalPages > 1
+          nav.pagination(aria-label="Comment pages")
+            if page > 1
+              a.pagination-link(href="/comments?page=" + (page - 1)) Previous
+            span.page-indicator Page #{page} of #{totalPages}
+            if page < totalPages
+              a.pagination-link(href="/comments?page=" + (page + 1)) Next

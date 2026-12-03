@@ -1,6 +1,9 @@
+
 extends layout
 
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  section.error-page
+    span.eyebrow OOPS! SOMETHING WENT WRONG
+    h1= message || 'Page not found'
+    p We couldn't find what you were looking for.
+    a.button.button-primary(href="/") Back to Home
