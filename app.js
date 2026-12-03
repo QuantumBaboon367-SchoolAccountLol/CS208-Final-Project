@@ -1,37 +1,50 @@
+
 const express = require('express');
 const path = require('path');
-const { dbMiddleware} = require('./bin/db');
+const createError = require('http-errors');
 
-
+const { dbMiddleware } = require('./bin/db');
 const indexRouter = require('./routes/index');
-//add more handlers here
 
 const app = express();
 
-// view engine setup
+// Pug template configuration
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
 
+// Request parsing
+app.use(express.json({ limit: '20kb' }));
+app.use(express.urlencoded({
+  extended: false,
+  limit: '20kb'
+}));
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+// Static files
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(dbMiddleware);
-app.use('/', indexRouter);
-//add more routes here
 
-// catch 404 and forward to error handler
-app.use(function(req, res, next) {
+// Database middleware
+app.use(dbMiddleware);
+
+// Main website routes
+app.use('/', indexRouter);
+
+// 404 handler
+app.use(function (req, res, next) {
   next(createError(404));
 });
 
-// error handler
-app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
+// General error handler
+app.use(function (err, req, res, next) {
+  console.error(err);
 
-  // render the error page
+  res.locals.message = err.status === 404
+    ? 'Page not found'
+    : 'Something went wrong. Please try again later.';
+
+  res.locals.error = app.get('env') === 'development'
+    ? err
+    : {};
+
   res.status(err.status || 500);
   res.render('error');
 });
