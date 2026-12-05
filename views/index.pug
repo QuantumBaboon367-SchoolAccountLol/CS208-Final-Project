@@ -4,7 +4,7 @@ extends layout
 block content
   section.hero
     .hero-content
-      span.eyebrow EST. 1992 · MADE FRESH DAILY
+      span.eyebrow Family-Owned Since 1992 · Handcrafted Fresh Every Morning
       h1 Life is sweeter
         br
         em with a little dough.
@@ -15,75 +15,7 @@ block content
       .hero-actions
         a.button.button-primary(href="/menu") Explore Our Menu
         a.button.button-secondary(href="/about") Our Story
-
-      .hero-note
-        span.hero-note-icon ✳
-        span Family owned. Community loved. Always fresh.
-
-    .hero-visual
-      img(
-        src="/images/donut-hero.jpg"
-        alt="Freshly glazed artisan donuts arranged on a serving plate"
-      )
-      .hero-sticker
-        span SINCE
-        strong 1992
-        span MADE WITH LOVE
-
-  section.welcome-section
-    .section-heading
-      span.eyebrow A LITTLE SOMETHING SWEET
-      h2 Your daily dose of
-        br
-        em happiness.
-      p
-        | From the first sip of coffee to the last bite of a
-        | freshly glazed donut, there's always something good
-        | waiting for you here.
-
-    .welcome-image
-      img(
-        src="/images/donut-selection.jpg"
-        alt="A selection of colorful freshly made donuts"
-      )
-
-  section.featured-section
-    .section-heading.centered
-      span.eyebrow FRESH FROM OUR KITCHEN
-      h2 The sweet favorites
-      p A few of the treats our neighborhood can't get enough of.
-
-    .product-grid
-      article.product-card
-        img(
-          src="/images/glazed-donut.jpg"
-          alt="Classic golden glazed donut"
-          loading="lazy"
-        )
-        .product-info
-          h3 The Classic Glazed
-          p Light, fluffy, and covered in our signature glaze.
-      article.product-card
-        img(
-          src="/images/chocolate-donut.jpg"
-          alt="Chocolate frosted donut with sprinkles"
-          loading="lazy"
-        )
-        .product-info
-          h3 Chocolate Dream
-          p Rich chocolate frosting and a little extra joy.
-      article.product-card
-        img(
-          src="/images/cinnamon-donut.jpg"
-          alt="Fresh cinnamon sugar donut"
-          loading="lazy"
-        )
-        .product-info
-          h3 Cinnamon Sugar
-          p Warm, sweet, and rolled in cinnamon goodness.
-
-    .centered
-      a.text-link(href="/menu") Discover the full menu →
+        a.button.button-tertiary(href="/comments") Join the Conversation
 
   section.order-section#order
     .order-content
@@ -106,10 +38,10 @@ block content
           rel="noopener noreferrer"
         ) Order on DoorDash
 
-  section.community-section
-    span.eyebrow MORE THAN JUST DONUTS
-    h2 A neighborhood tradition.
-    p
-      | Good donuts bring people together. Share your experience
-      | and become part of our Downtown Donuts family.
-    a.text-link(href="/comments") Join the conversation →
+  //- section.community-section
+  //-   span.eyebrow MORE THAN JUST DONUTS
+  //-   h2 A neighborhood tradition.
+  //-   p
+  //-     | Good donuts bring people together. Share your experience
+  //-     | and become part of our Downtown Donuts family.
+  //-   a.text-link(href="/comments") Join the conversation →
