@@ -1,4 +1,5 @@
 // add to README.md : "npm install dotenv" command
+// cp thing.env .env ???
 
 require('dotenv').config();
 
