@@ -1,19 +1,4 @@
-/* body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
-}
 
-a {
-  color: #00B7FF;
-} */
-
-
-/* =========================================
-   DOWNTOWN DONUTS
-   Main Stylesheet
-   ========================================= */
-
-/* 1. DESIGN VARIABLES */
 
 #topLogo {
     max-width: 35%;
@@ -201,7 +186,7 @@ textarea:focus-visible {
 
 .eyebrow {
   display: inline-block;
-  color: var(--ddYellow-muted);
+  color: var(--ddYellow);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -846,7 +831,7 @@ textarea:focus-visible {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 70px;
-  background: var(--ddGreen);
+  background: var(--white);
 }
 
 .story-image img {
