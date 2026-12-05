@@ -1,8 +1,9 @@
 
-/* ========================================
-   DOWNTOWN DONUTS
-   Optimized Main Stylesheet
-======================================== */
+/*
+========================================
+   DOWNTOWN DONUTS Stylesheet
+========================================
+*/
 
 /* VARIABLES */
 :root {
@@ -16,7 +17,7 @@
   --white: #f7f7f7;
 
   --heading-font: 'Playfair Display', Georgia, serif;
-  --body-font: 'DM Sans', Arial, sans-serif;
+  --body-font: 'Montserrat', sans-serif;
 
   --container: 1200px;
 }
