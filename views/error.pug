@@ -3,7 +3,9 @@ extends layout
 
 block content
   section.error-page
-    span.eyebrow OOPS! SOMETHING WENT WRONG
-    h1= message || 'Page not found'
-    p We couldn't find what you were looking for.
-    a.button.button-primary(href="/") Back to Home
+    .error-content
+      span.eyebrow OOPS! SOMETHING WENT WRONG
+      h1= message || 'Page not found'
+      p We couldn't find what you were looking for.
+      a.button.button-primary(href="/") Back to Home
+

@@ -7,7 +7,7 @@
 
 /* VARIABLES */
 :root {
-  --cream: #faf6ef;
+  --white: #faf6ef;
   --green: #10291d;
   --green-dark: #05160e;
   --yellow: #f7c64a;
@@ -36,7 +36,7 @@ html {
 }
 
 body {
-  background: var(--cream);
+  background: var(--white);
   color: var(--yellow);
   font: 16px/1.7 var(--body-font);
 }
@@ -258,7 +258,7 @@ a {
 .order-section {
   padding: 100px 8%;
   background: var(--yellow);
-  color: var(--cream);
+  color: var(--white);
   text-align: center;
 }
 
@@ -593,7 +593,7 @@ a {
   justify-content: space-between;
   gap: 20px;
   padding: 15px 15px 20px;
-  color: var(--cream);
+  color: var(--white);
 }
 
 .pdf-menu-title {
@@ -829,5 +829,74 @@ a {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
+  }
+}
+
+
+/* ERROR / 404 PAGE */
+
+.error-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 88px);
+  padding: 100px 6%;
+  background: var(--white);
+  text-align: center;
+}
+
+.error-content {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.error-page .eyebrow {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: var(--ddYellow-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.error-page h1 {
+  margin-bottom: 20px;
+  color: var(--ddYellow);
+  font-family: var(--heading-font);
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.error-description {
+  max-width: 440px;
+  margin: 0 auto 32px;
+  color: #827765;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* MOBILE ERROR PAGE */
+
+@media (max-width: 650px) {
+  .error-page {
+    min-height: calc(100vh - 75px);
+    padding: 75px 6%;
+  }
+
+  .error-page h1 {
+    font-size: 46px;
+    letter-spacing: -1px;
+  }
+
+  .error-page .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .error-description {
+    font-size: 14px;
   }
 }
