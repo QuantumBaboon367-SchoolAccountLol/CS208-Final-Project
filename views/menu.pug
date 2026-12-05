@@ -2,94 +2,34 @@
 extends layout
 
 block content
-  section.page-hero
-    span.eyebrow MADE FRESH EVERY DAY
-    h1 A little sweetness
-      br
-      em goes a long way.
-    p Discover your new favorite treat.
 
-  section.menu-section
-    .section-heading.centered
-      span.eyebrow THE GOOD STUFF
-      h2 Our Donuts
-      p Small batches, big smiles, and plenty of sprinkles.
+  section.pdf-menu-section
+    .menu-intro
+      span.eyebrow OUR MENU
+      h2 Find your new
+        em favorite.
+      p Take a look at our freshly made donuts and drinks.
 
-    .menu-grid
-      article.menu-card
-        img(src="/images/glazed-donut.jpg" alt="Classic glazed donut")
-        .menu-card-content
-          .menu-item-heading
-            h3 Classic Glazed
-            span.price $2.50
-          p A fluffy yeast donut finished with our signature glaze.
+    .pdf-menu-container
+      .pdf-menu-header
+        .pdf-menu-title
+          span.menu-icon 🍩
+          div
+            h3 Downtown Donuts Menu
+            p Browse our latest menu below.
+        a.button.button-primary(
+          href="/pdf/downtown_donuts_menu.pdf"
+          target="_blank"
+          rel="noopener"
+        ) Download Menu
 
-      article.menu-card
-        img(src="/images/chocolate-donut.jpg" alt="Chocolate frosted donut")
-        .menu-card-content
-          .menu-item-heading
-            h3 Chocolate Dream
-            span.price $3.00
-          p Rich chocolate frosting with colorful sprinkles.
+      .pdf-viewer
+        embed(
+          src="/pdf/downtown_donuts_menu.pdf"
+          type="application/pdf"
+          width="100%"
+          height="700px"
+        )
 
-      article.menu-card
-        img(src="/images/cinnamon-donut.jpg" alt="Cinnamon sugar donut")
-        .menu-card-content
-          .menu-item-heading
-            h3 Cinnamon Sugar
-            span.price $2.75
-          p Warm cinnamon sugar on a soft, fresh donut.
-
-      article.menu-card
-        img(src="/images/donut-selection.jpg" alt="Assorted donuts")
-        .menu-card-content
-          .menu-item-heading
-            h3 Donut of the Day
-            span.price $3.25
-          p Ask us what's fresh and special today.
-
-  section.menu-section.coffee-section
-    .section-heading.centered
-      span.eyebrow THE PERFECT PAIRING
-      h2 Fresh Coffee
-      p Because every great donut deserves a great cup of coffee.
-
-    .coffee-list
-      .coffee-item
-        h3 House Drip Coffee
-        span.price $2.50
-        p Freshly brewed, smooth, and comforting.
-      .coffee-item
-        h3 Espresso
-        span.price $3.00
-        p Rich, bold, and beautifully simple.
-      .coffee-item
-        h3 Café Latte
-        span.price $4.00
-        p Espresso with creamy steamed milk.
-      .coffee-item
-        h3 Iced Coffee
-        span.price $3.50
-        p Chilled coffee, perfect for sunny days.
-
-  section.order-section#order
-    span.eyebrow READY FOR A TREAT?
-    h2 Good things are
-      br
-      em just around the corner.
-    p Visit us or order delivery through your favorite service.
-    .hero-actions
-      a.button.button-light(
-        href="https://www.ubereats.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      ) Uber Eats
-      a.button.button-outline-light(
-        href="https://www.doordash.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      ) DoorDash
-
-  p.menu-disclaimer
-    | Sample menu and prices for prototype purposes. Actual offerings and prices
-    | will be confirmed by Downtown Donuts.
+    p.pdf-note Having trouble viewing the menu? 
+      a(href="/pdf/downtown_donuts_menu.pdf" target="_blank") Open it in a new tab.
