@@ -71,13 +71,21 @@ Enter password:
 
 # Node.js Setup
 
+First, you will have to create a file called ".env" and fill it with the following contents:
+
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=12345
+DB_NAME=cs208demo
+```
+
 To get debugging, run the command below in a [debug terminal](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_javascript-debug-terminal) instead of a regular terminal.
 
-Run the following commands to set up the project:
+Then, run the following commands to set up the project:
 
 ```bash
 npm install
-npm install dotenv
 npm start
 ```
 
